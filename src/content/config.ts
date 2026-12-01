@@ -14,113 +14,60 @@ export const categories = [
   "Spring",
 ] as const;
 
+const postSchema = z.object({
+  title: z.string(),
+  tags: z.array(z.string()),
+  pubDate: z.date(),
+  category: z.string(),
+});
+
 const HTML = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const CSS = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const React = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const JavaScript = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const Axios = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const TypeScript = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const NextJS = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const Web = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const Redux = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const Astro = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const Java = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 const Spring = defineCollection({
   type: "content",
-  schema: z.object({
-    title: z.string(),
-    tags: z.array(z.string()),
-    pubDate: z.date(),
-    category: z.string(),
-  }),
+  schema: postSchema,
 });
 
 export const collections = {
