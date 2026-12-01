@@ -1,0 +1,72 @@
+---
+import ProfileLayout from "@layouts/ProfileLayout.astro";
+import { FEATURED_PROJECTS, OTHER_PROJECTS } from "../../portfolio/projects";
+
+const cardClass =
+  "block rounded-xl border border-zinc-200 bg-white no-underline shadow-sm transition hover:border-blue-500 hover:shadow-md dark:border-zinc-700 dark:bg-var-accent-dark dark:hover:border-blue-400";
+---
+
+<ProfileLayout title="포트폴리오">
+  <h1>포트폴리오</h1>
+  <section aria-labelledby="react-native-projects">
+    <h2 id="react-native-projects">React Native</h2>
+    <div class="not-prose grid gap-4 md:grid-cols-2">
+      {
+        FEATURED_PROJECTS.map((project) => (
+          <a href={project.href} class:list={[cardClass, "overflow-hidden"]}>
+            <img
+              src={project.cover}
+              alt={`${project.title} 커버`}
+              width="640"
+              height="360"
+              class="aspect-video w-full object-cover"
+            />
+            <div class="space-y-2 p-4">
+              <p class="text-xs text-zinc-600 dark:text-zinc-400">
+                {project.kind} · {project.period}
+              </p>
+              <h3 class="text-xl font-bold text-zinc-800 dark:text-zinc-100">
+                {project.title}
+              </h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">
+                {project.summary}
+              </p>
+              <ul class="flex flex-wrap gap-2">
+                {project.highlights.map((highlight) => (
+                  <li class="rounded-full border border-zinc-200 px-2 py-0.5 text-xs text-zinc-600 dark:border-zinc-700 dark:text-zinc-300">
+                    {highlight}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="web-projects">
+    <h2 id="web-projects">Web</h2>
+    <div class="not-prose grid gap-3">
+      {
+        OTHER_PROJECTS.map((project) => (
+          <a href={project.href} class:list={[cardClass, "space-y-1 p-4"]}>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400">
+              {project.kind} · {project.period}
+            </p>
+            <h3 class="font-semibold text-zinc-800 dark:text-zinc-100">
+              {project.title}
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400">
+              {project.summary}
+            </p>
+          </a>
+        ))
+      }
+    </div>
+    <p class="text-sm">
+      학습 이력 : 코드잇 부트캠프 팀 프로젝트 3건 (Mogazoa, Taskuit, Rolling ·
+      2024)
+    </p>
+  </section>
+</ProfileLayout>

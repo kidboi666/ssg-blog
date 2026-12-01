@@ -1,0 +1,46 @@
+---
+import ProseWrapper from "@components/ProseWrapper.astro";
+import Layout from "./Layout.astro";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<Layout title={title}>
+  <ProseWrapper
+    as="article"
+    className="profile-content mx-auto max-w-[960px] break-words p-4 prose-headings:break-keep md:p-8"
+  >
+    <slot />
+  </ProseWrapper>
+</Layout>
+
+<style is:global>
+  .profile-content .profile-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-content .profile-grid > * {
+    margin-block: 0;
+  }
+
+  .profile-content .profile-grid > :first-child > :first-child {
+    margin-top: 0;
+  }
+
+  @media (min-width: 768px) {
+    .profile-content .profile-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 2rem;
+    }
+
+    .profile-content .profile-grid-image {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

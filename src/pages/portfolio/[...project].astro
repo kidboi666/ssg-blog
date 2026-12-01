@@ -1,0 +1,56 @@
+---
+import ProfileLayout from "@layouts/ProfileLayout.astro";
+import { ALL_PROJECTS } from "../../portfolio/projects";
+import { Content as Parae } from "../../portfolio/react-native/parae.md";
+import { Content as ReturnX } from "../../portfolio/react-native/returnx.md";
+import { Content as OneLog } from "../../portfolio/web/onelog.md";
+import { Content as XCrew } from "../../portfolio/web/xcrew.md";
+
+export function getStaticPaths() {
+  const content = {
+    parae: Parae,
+    returnx: ReturnX,
+    onelog: OneLog,
+    xcrew: XCrew,
+  };
+  return [
+    ...ALL_PROJECTS.map((project) => ({
+      params: { project: project.href.slice("/portfolio/".length) },
+      props: { project, Content: content[project.slug] },
+    })),
+    ...["react-native", "web"].map((group) => ({
+      params: { project: group },
+      props: { project: null, Content: null },
+    })),
+  ];
+}
+
+const { project, Content } = Astro.props;
+---
+
+{
+  project && Content ? (
+    <ProfileLayout title={project.title}>
+      <a href="/portfolio" class="text-sm">
+        ← 프로젝트 목록
+      </a>
+      <p class="mb-2 mt-4 text-sm">
+        {project.platform} · {project.kind} · {project.period}
+      </p>
+      <h1>{project.title}</h1>
+      <Content />
+    </ProfileLayout>
+  ) : (
+    <html lang="ko">
+      <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content="0;url=/portfolio" />
+        <meta name="robots" content="noindex" />
+        <title>포트폴리오</title>
+      </head>
+      <body>
+        <a href="/portfolio">프로젝트 목록</a>
+      </body>
+    </html>
+  )
+}

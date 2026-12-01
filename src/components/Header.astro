@@ -6,6 +6,11 @@ import ThemeButton from "./ThemeButton";
 
 const pathname = Astro.url.pathname;
 const isPostLayout = pathname.includes("/blog");
+const profileLinks = [
+  { href: "/portfolio", label: "포트폴리오" },
+  { href: "/cv", label: "이력서" },
+  { href: "/about_me", label: "자기소개" },
+];
 ---
 
 <header
@@ -25,6 +30,31 @@ const isPostLayout = pathname.includes("/blog");
       />
       <Link intent="icon" padding="md" href="/" icon="home" />
       <Link intent="icon" padding="md" href="/resume" icon="question" />
+      <details class="relative self-center">
+        <summary
+          class="cursor-pointer rounded-lg px-2 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-200 dark:text-zinc-200 dark:hover:bg-zinc-700"
+        >
+          프로필
+        </summary>
+        <nav
+          aria-label="프로필"
+          class="absolute left-0 top-full mt-2 w-max min-w-32 rounded-xl border border-zinc-200 bg-zinc-50 p-1 shadow-sm dark:border-zinc-700 dark:bg-var-accent-dark"
+        >
+          {
+            profileLinks.map(({ href, label }) => (
+              <a
+                href={href}
+                aria-current={
+                  pathname.replace(/\/$/, "") === href ? "page" : undefined
+                }
+                class="block rounded-lg px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-200 aria-[current=page]:font-bold dark:text-zinc-200 dark:hover:bg-zinc-700"
+              >
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+      </details>
     </div>
     <div class="flex gap-2">
       <Link
