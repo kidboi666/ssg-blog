@@ -1,0 +1,155 @@
+---
+import ProfileLayout from "@layouts/ProfileLayout.astro";
+import { Content as LatestResume } from "../portfolio/resume.md";
+import { Content as Resume2024 } from "../portfolio/resume-2024.md";
+
+const versions = [
+  { id: "latest", label: "2025 최신" },
+  { id: "2024", label: "2024" },
+];
+---
+
+<ProfileLayout title="이력서">
+  <div
+    role="tablist"
+    aria-label="이력서 버전"
+    class="mb-6 inline-flex rounded-lg border border-zinc-200 bg-zinc-100 p-1 dark:border-zinc-700 dark:bg-zinc-800 print:hidden"
+  >
+    {
+      versions.map(({ id, label }, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`resume-tab-${id}`}
+          aria-controls={`resume-panel-${id}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          data-resume-tab={id}
+          class="rounded-md px-4 py-1.5 text-sm font-medium text-zinc-600 transition aria-selected:bg-white aria-selected:text-zinc-900 aria-selected:shadow-sm dark:text-zinc-300 dark:aria-selected:bg-zinc-600 dark:aria-selected:text-white"
+        >
+          {label}
+        </button>
+      ))
+    }
+  </div>
+  <section
+    role="tabpanel"
+    id="resume-panel-latest"
+    aria-labelledby="resume-tab-latest"
+    data-resume-panel="latest"
+  >
+    <div class="profile-grid">
+      <img
+        src="/images/resume/profile.jpeg"
+        alt="이진욱 프로필 사진"
+        width="256"
+        height="256"
+        class="size-48 justify-self-center rounded-full border border-zinc-200 bg-white object-contain shadow-sm dark:border-zinc-700"
+      />
+      <div>
+        <h1 class="mb-2">보면 바로 만들고, 만들면 바로 배포하는 개발자</h1>
+        <p class="text-lg font-semibold">이진욱 입니다.</p>
+        <p>
+          React Native로 앱을 처음부터 설계해 출시하고 운영하는 개발자입니다.
+          회사 앱과 개인 앱을 각각 App Store와 Google Play에 출시했고, 필요한
+          기기 기능은 Kotlin·Swift 네이티브 모듈로 직접 연결합니다.
+        </p>
+        <p>
+          <strong>Github.</strong>
+          <em>
+            <a href="https://github.com/kidboi666">
+              https://github.com/kidboi666
+            </a>
+          </em>
+          <br />
+          <strong>Email.</strong>
+          <em>
+            <a href="mailto:log.mind.365@gmail.com">log.mind.365@gmail.com</a>
+          </em>
+        </p>
+        <button
+          id="print-cv"
+          type="button"
+          class="rounded-lg border border-zinc-200 px-3 py-2 text-sm hover:bg-zinc-200 dark:border-zinc-700 dark:hover:bg-zinc-700 print:hidden"
+        >
+          PDF로 저장
+        </button>
+      </div>
+    </div>
+    <LatestResume />
+  </section>
+  <section
+    role="tabpanel"
+    id="resume-panel-2024"
+    aria-labelledby="resume-tab-2024"
+    data-resume-panel="2024"
+    hidden
+  >
+    <Resume2024 />
+  </section>
+</ProfileLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const tabs =
+      document.querySelectorAll<HTMLButtonElement>("[data-resume-tab]");
+    const panels = document.querySelectorAll<HTMLElement>(
+      "[data-resume-panel]",
+    );
+
+    const select = (id: string) => {
+      tabs.forEach((tab) =>
+        tab.setAttribute("aria-selected", String(tab.dataset.resumeTab === id)),
+      );
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.resumePanel !== id;
+      });
+    };
+
+    tabs.forEach((tab) =>
+      tab.addEventListener("click", () => {
+        const id = tab.dataset.resumeTab ?? "";
+        select(id);
+        history.replaceState(null, "", id === "latest" ? "#" : `#${id}`);
+      }),
+    );
+
+    const initial = location.hash.slice(1);
+    if (initial && initial !== "latest") select(initial);
+
+    document.querySelector("#print-cv")?.addEventListener("click", () => {
+      window.print();
+    });
+  });
+</script>
+
+<style is:global>
+  @media print {
+    body:has(#print-cv) {
+      color-scheme: light;
+      background: white;
+    }
+
+    body:has(#print-cv) > :is(header, #sidebar),
+    body:has(#print-cv) #category-navigation {
+      display: none;
+    }
+
+    body:has(#print-cv) > div,
+    body:has(#print-cv) main {
+      margin: 0;
+    }
+
+    body:has(#print-cv) .profile-content {
+      max-width: none;
+      padding: 0;
+    }
+
+    body:has(#print-cv) .profile-content * {
+      color: #18181b;
+    }
+
+    body:has(#print-cv) .profile-grid {
+      break-inside: avoid;
+    }
+  }
+</style>

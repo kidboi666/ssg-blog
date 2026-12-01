@@ -6,7 +6,16 @@ import cn from "src/lib/cn";
 interface Props {
   href?: string;
   intent?: "primary" | "secondary" | "icon";
-  icon?: "home" | "category" | "question" | "github";
+  icon?:
+    | "home"
+    | "category"
+    | "question"
+    | "github"
+    | "portfolio"
+    | "resume"
+    | "profile";
+  label?: string;
+  current?: boolean;
   size?: "sm" | "md" | "lg";
   padding?: "sm" | "md" | "lg";
   className?: string;
@@ -59,10 +68,22 @@ const Link = ({
   icon,
   fill,
   viewBox,
+  label,
+  current,
   children,
 }: PropsWithChildren<Props>) => {
   return (
-    <a href={href} class={cn(link({ intent, size, padding }), className)}>
+    <a
+      href={href}
+      aria-label={label}
+      title={label}
+      aria-current={current ? "page" : undefined}
+      class={cn(
+        link({ intent, size, padding }),
+        current && "text-blue-500 dark:text-blue-400",
+        className,
+      )}
+    >
       {intent === "icon" && icon ? (
         <>
           <Icon icon={icon} fill={fill} viewBox={viewBox} />
