@@ -1,3 +1,7 @@
+import type { ImageMetadata } from "astro";
+import paraeCover from "../../public/images/portfolio/parae_cover.png";
+import returnxCover from "../../public/images/portfolio/returnx_cover.png";
+
 type Project = {
   slug: string;
   href: string;
@@ -7,7 +11,7 @@ type Project = {
   period: string;
   summary: string;
   highlights: string[];
-  cover?: string;
+  cover?: ImageMetadata;
 };
 
 export const FEATURED_PROJECTS = [
@@ -24,7 +28,7 @@ export const FEATURED_PROJECTS = [
       "EAS·GitHub Actions 배포 자동화",
       "Sentry 오류 관측 체계",
     ],
-    cover: "/images/portfolio/returnx_cover.png",
+    cover: returnxCover,
   },
   {
     slug: "parae",
@@ -39,7 +43,7 @@ export const FEATURED_PROJECTS = [
       "NestJS 서버 비동기 AI 회고",
       "App Store · Google Play 출시",
     ],
-    cover: "/images/portfolio/parae_cover.png",
+    cover: paraeCover,
   },
 ] as const satisfies readonly Project[];
 

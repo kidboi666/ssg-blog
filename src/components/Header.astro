@@ -1,8 +1,8 @@
 ---
 import Button from "./Button";
+import Icon from "./Icon";
 import Link from "./Link";
 import MobileSideNavigation from "./MobileSideNavigation.astro";
-import ThemeButton from "./ThemeButton";
 
 const pathname = Astro.url.pathname;
 const isPostLayout = pathname.includes("/blog");
@@ -59,7 +59,11 @@ const isCurrent = (href: string) =>
         viewBox="0 0 18 18"
         icon="github"
       />
-      <ThemeButton client:only="preact" />
+      <Button id="theme-button" intent="icon" padding="md">
+        <Icon icon="moon" viewBox="0 0 24 24" className="dark:hidden" />
+        <Icon icon="sun" viewBox="0 0 24 24" className="hidden dark:block" />
+        <span class="sr-only font-[system-ui]">테마 전환</span>
+      </Button>
     </div>
   </div>
 </header>
@@ -72,6 +76,19 @@ const isCurrent = (href: string) =>
 
     button?.addEventListener("click", () => {
       sidebar?.classList.toggle("-translate-x-full");
+    });
+
+    document.querySelector("#theme-button")?.addEventListener("click", () => {
+      const { classList } = document.documentElement;
+      const isDark = classList.toggle("dark");
+      localStorage.theme = isDark ? "dark" : "light";
+
+      document
+        .querySelector<HTMLIFrameElement>(".utterances-frame")
+        ?.contentWindow?.postMessage(
+          { type: "set-theme", theme: isDark ? "github-dark" : "github-light" },
+          "https://utteranc.es",
+        );
     });
   });
 </script>

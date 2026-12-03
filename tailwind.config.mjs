@@ -24,7 +24,7 @@ export default {
         "var-accent-dark": "#23262d",
       },
       fontFamily: {
-        sans: ["Pretendard", ...defaultTheme.fontFamily.sans],
+        sans: ["Pretendard Variable", ...defaultTheme.fontFamily.sans],
         mono: ["JetBrains Mono", ...defaultTheme.fontFamily.mono],
       },
       keyframes: {
