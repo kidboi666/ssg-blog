@@ -22,6 +22,8 @@ export const collections = {
   JavaScript: postCollection("JavaScript"),
   TypeScript: postCollection("TypeScript"),
   React: postCollection("React"),
+  ReactNative: postCollection("ReactNative"),
+  Expo: postCollection("Expo"),
   NextJS: postCollection("NextJS"),
   Astro: postCollection("Astro"),
   Redux: postCollection("Redux"),

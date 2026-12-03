@@ -6,6 +6,8 @@ import JavaScript from "../assets/icons/js.png";
 import TypeScript from "../assets/icons/ts.png";
 import AstroIcons from "../assets/icons/astro.svg";
 import React from "../assets/icons/react.png";
+import ReactNative from "../assets/icons/react-native.png";
+import Expo from "../assets/icons/expo.png";
 import NextJS from "../assets/icons/next.svg";
 import Axios from "../assets/icons/axios.png";
 import Web from "../assets/icons/web.png";
@@ -15,9 +17,10 @@ import Redux from "../assets/icons/redux.png";
 
 interface Props {
   category: keyof typeof categoryIcons;
+  label: string;
 }
 
-const { category } = Astro.props;
+const { category, label } = Astro.props;
 
 const categoryIcons = {
   HTML,
@@ -26,6 +29,8 @@ const categoryIcons = {
   TypeScript,
   Astro: AstroIcons,
   React,
+  ReactNative,
+  Expo,
   NextJS,
   Axios,
   Web,
@@ -42,6 +47,6 @@ const imgSrc = categoryIcons[category];
   densities={imgSrc.format === "svg" ? undefined : [1, 2, 3]}
   src={imgSrc}
   class="rounded-md"
-  alt={category}
+  alt={label}
   loading="lazy"
 />

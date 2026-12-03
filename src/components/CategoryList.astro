@@ -11,6 +11,7 @@ interface Props {
 }
 
 const { category, slug } = Astro.props;
+const label = category === "ReactNative" ? "React Native" : category;
 const posts = await getCollection(category);
 // Preserve the legacy collection's filename order, including uppercase filenames.
 posts.sort((a, b) => {
@@ -26,9 +27,9 @@ posts.sort((a, b) => {
     className="relative z-10 mb-2 flex w-full items-center justify-between"
   >
     <div class="flex gap-2">
-      <CategoryIcon category={category} />
+      <CategoryIcon category={category} label={label} />
       <span class="pl-3">
-        {category}
+        {label}
       </span>
     </div>
     <Icon id="arrow" icon="arrow" className="transition-transform" />
