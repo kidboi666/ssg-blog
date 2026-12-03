@@ -1,5 +1,4 @@
 ---
-layout: "../../layouts/PostLayout.astro"
 title: Promise
 tags: ["JavaScript", "Promise", "Async"]
 pubDate: 2024-03-07

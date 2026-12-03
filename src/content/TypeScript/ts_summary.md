@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 타입스크립트 요약
 tags: []
 category: TypeScript

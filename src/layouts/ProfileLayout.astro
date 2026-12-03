@@ -12,7 +12,7 @@ const { title } = Astro.props;
 <Layout title={title}>
   <ProseWrapper
     as="article"
-    className="profile-content mx-auto max-w-[960px] break-words p-4 prose-headings:break-keep md:p-8"
+    className="profile-content mx-auto max-w-[960px] wrap-break-word p-4 prose-headings:break-keep md:p-8"
   >
     <slot />
   </ProseWrapper>

@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: async와 await
 tags: [JavaScript, Async]
 category: JavaScript

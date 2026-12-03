@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 리덕스 툴킷 사용법 요약
 tags: []
 category: Redux

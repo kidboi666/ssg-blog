@@ -1,18 +1,20 @@
 ---
 import ToggleTableOfContents from "@components/ToggleTableOfContents";
 import Layout from "./Layout.astro";
-import { getEntry } from "astro:content";
+import { render, type CollectionEntry, type CollectionKey } from "astro:content";
 import { formatDateElapsed, formatDateToMDY } from "src/utils/formatDate";
 import Tags from "@components/Tags";
 import ProseWrapper from "@components/ProseWrapper.astro";
 import TableOfContents from "@components/TableOfContents";
 import Utterances from "@components/Utterances";
 
-const { frontmatter } = Astro.props;
-const { slug } = Astro.params;
+interface Props {
+  post: CollectionEntry<CollectionKey>;
+}
 
-const post: any = await getEntry(frontmatter.category, slug);
-const { headings } = await post.render(post);
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const { data: frontmatter, id: slug } = post;
 ---
 
 <Layout>
@@ -24,8 +26,8 @@ const { headings } = await post.render(post);
           {frontmatter.title}
         </p>
         <p class="ml-px mt-2 text-sm text-zinc-500">
-          {formatDateToMDY(frontmatter.pubDate)} · {
-            formatDateElapsed(frontmatter.pubDate)
+          {formatDateToMDY(frontmatter.pubDate.getTime())} · {
+            formatDateElapsed(frontmatter.pubDate.getTime())
           }
         </p>
         {frontmatter.tags.length >= 1 && <Tags tags={frontmatter.tags} />}
@@ -36,7 +38,7 @@ const { headings } = await post.render(post);
         as="article"
         className="my-8 w-full px-4 md:px-8 xl:max-w-[752px]"
       >
-        <slot />
+        <Content />
       </ProseWrapper>
 
       <div class="mt-8 w-full border-b border-zinc-200 dark:border-zinc-800">

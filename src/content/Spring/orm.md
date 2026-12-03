@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: ORM
 category: Spring
 tags: [Spring, ORM, Entity, Context]

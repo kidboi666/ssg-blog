@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 컴파일
 category: TypeScript
 tags: [TypeScript]

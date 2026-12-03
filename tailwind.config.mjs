@@ -1,8 +1,8 @@
-import defaultTheme from "tailwindcss/defaultTheme";
+import typography from "@tailwindcss/typography";
 
 /** @type {import('tailwindcss').Config} */
 
-const pluginContainer = ({ addUtilities, addVariant }) => {
+const pluginContainer = ({ addUtilities }) => {
   addUtilities({
     ".scrollbar-none": {
       "-ms-overflow-style": "none", // IE and Edge
@@ -15,8 +15,6 @@ const pluginContainer = ({ addUtilities, addVariant }) => {
 };
 
 export default {
-  content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
-  darkMode: "class",
   theme: {
     extend: {
       colors: {
@@ -24,8 +22,27 @@ export default {
         "var-accent-dark": "#23262d",
       },
       fontFamily: {
-        sans: ["Pretendard Variable", ...defaultTheme.fontFamily.sans],
-        mono: ["JetBrains Mono", ...defaultTheme.fontFamily.mono],
+        sans: [
+          "Pretendard Variable",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+          "Apple Color Emoji",
+          "Segoe UI Emoji",
+          "Segoe UI Symbol",
+          "Noto Color Emoji",
+        ],
+        mono: [
+          "JetBrains Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          "Liberation Mono",
+          "Courier New",
+          "monospace",
+        ],
       },
       keyframes: {
         "fade-in": {
@@ -38,5 +55,5 @@ export default {
       },
     },
   },
-  plugins: [require("@tailwindcss/typography"), pluginContainer],
+  plugins: [typography, pluginContainer],
 };

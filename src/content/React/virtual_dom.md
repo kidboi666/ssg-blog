@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: Virtual Dom
 tags: ["React", "Virtual-DOM"]
 pubDate: 2024-03-22

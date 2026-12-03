@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 메서드 오버로딩
 category: Java
 tags: [Java, Overloading]

@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 트리로서 UI 이해하기
 tags: ["React", "Tree"]
 pubDate: 2024-11-22

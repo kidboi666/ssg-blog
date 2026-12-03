@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 변수
 tags: [Java, Variable]
 category: Java
