@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 블로그 작업기 #1
 tags: []
 category: Web

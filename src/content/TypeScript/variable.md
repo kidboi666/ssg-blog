@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 타입 애너테이션
 category: TypeScript
 tags: [TypeScript]

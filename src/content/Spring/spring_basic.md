@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 스프링 기본소양
 category: Spring
 tags: [Spring, IoC, DI, Bean, SpringContainer, AOP]

@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: HTTP Method
 tags: ["HTTP", "Web"]
 category: Web

@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: "인터셉터 활용법"
 pubDate: 2024-05-18
 category: "Axios"

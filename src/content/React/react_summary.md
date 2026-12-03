@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: "리액트 요약"
 category: "React"
 pubDate: 2024-11-17

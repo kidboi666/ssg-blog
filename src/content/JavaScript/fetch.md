@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: fetch()
 category: JavaScript
 tags: [JavaScript, Async, fetch]

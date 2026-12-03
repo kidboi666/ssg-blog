@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 타입 추론
 category: TypeScript
 tags: [TypeScript]

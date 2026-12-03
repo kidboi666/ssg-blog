@@ -1,5 +1,5 @@
 ---
-import { categories } from "src/content/config";
+import { categories } from "../content.config";
 import CategoryList from "./CategoryList.astro";
 
 const { slug } = Astro.props;
@@ -7,7 +7,7 @@ const { slug } = Astro.props;
 
 <nav
   id="category-navigation"
-  class="fixed left-0 top-[68px] z-30 ml-2 h-[calc(100dvh-76px)] w-[66px] flex-shrink-0 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 ease-in-out dark:border-zinc-700 dark:bg-var-main-dark max-lg:hidden"
+  class="fixed left-0 top-[68px] z-30 ml-2 h-[calc(100dvh-76px)] w-[66px] shrink-0 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xs transition-all duration-300 ease-in-out dark:border-zinc-700 dark:bg-var-main-dark max-lg:hidden"
 >
   <div
     id="navigation-wrapper"

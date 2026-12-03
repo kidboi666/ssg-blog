@@ -10,5 +10,6 @@ export default {
       },
     },
   ],
+  tailwindStylesheet: "./src/styles/base.css",
   htmlWhitespaceSensitivity: "ignore",
 };

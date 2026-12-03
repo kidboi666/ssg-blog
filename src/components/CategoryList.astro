@@ -3,15 +3,20 @@ import Button from "./Button";
 import Icon from "./Icon";
 import Link from "./Link";
 import CategoryIcon from "./CategoryIcon.astro";
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionKey } from "astro:content";
 
 interface Props {
-  category: any;
-  slug: any;
+  category: CollectionKey;
+  slug?: string;
 }
 
 const { category, slug } = Astro.props;
 const posts = await getCollection(category);
+// Preserve the legacy collection's filename order, including uppercase filenames.
+posts.sort((a, b) => {
+  if (a.filePath === b.filePath) return 0;
+  return a.filePath! < b.filePath! ? -1 : 1;
+});
 ---
 
 <category-navigation data-category={category}>
@@ -35,11 +40,11 @@ const posts = await getCollection(category);
         hidden
         class="ml-3 flex flex-col border-l border-zinc-200/85 pl-5 dark:border-zinc-700/45 [&[hidden]]:hidden"
       >
-        {posts.map((post: any) => (
+        {posts.map((post) => (
           <Link
-            href={`/blog/${category}/${post.slug}`}
+            href={`/blog/${category}/${post.id}`}
             size="sm"
-            intent={post.slug === slug ? "primary" : "secondary"}
+            intent={post.id === slug ? "primary" : "secondary"}
             padding="md"
             className="ml-1"
           >

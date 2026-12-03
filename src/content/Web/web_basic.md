@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 백엔드 기본소양
 category: Web
 tags: [Server, Web, Client]

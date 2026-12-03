@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: "Cascade"
 category: "CSS"
 pubDate: 2024-11-17

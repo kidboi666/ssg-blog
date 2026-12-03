@@ -20,7 +20,7 @@ const button = cva("transition active:scale-95 rounded-lg", {
       primary: [
         "bg-blue-400",
         "text-white",
-        "shadow-sm",
+        "shadow-xs",
         "dark:bg-blue-800",
         "hover:bg-blue-500",
       ],
@@ -28,7 +28,7 @@ const button = cva("transition active:scale-95 rounded-lg", {
         "text-zinc-600",
         "border",
         "border-zinc-400",
-        "shadow-sm",
+        "shadow-xs",
         "dark:text-zinc-300",
         "dark:border-zinc-600",
         "dark:hover:border-zinc-400",

@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 프리렌더링
 tags: ["Next.js", "Pre-Render", "SSR", "CSR", "SSG"]
 pubDate: 2024-05-10

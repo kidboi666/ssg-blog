@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: Map 문법
 tags: ["Java", "Map"]
 category: Java

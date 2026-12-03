@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 컬렉션
 category: Java
 tags: [ Java, Collection ]

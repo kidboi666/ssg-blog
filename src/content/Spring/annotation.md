@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 애너테이션
 category: Spring
 tags: [Java, Spring, Test]

@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 참조 타입
 category: Java
 tags: [Java, Object]

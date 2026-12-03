@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: Parallel Routes
 tags: ["Next.js", "Parallel-Routes"]
 category: "NextJS"

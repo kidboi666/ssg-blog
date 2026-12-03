@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: OAuth
 pubDate: 2024-05-21
 tags: ["OAuth"]

@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: Stream 메서드
 category: Java
 tags: ["Java", "Stream"]

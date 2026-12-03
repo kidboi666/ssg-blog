@@ -1,9 +1,11 @@
+@reference "./base.css";
+
 .post .expressive-code {
   @apply my-[1em] rounded-2xl;
 }
 
 .post .expressive-code pre {
-  @apply block !important;
+  @apply block!;
 }
 
 .post .flowchart {
@@ -11,7 +13,7 @@
 }
 
 .post li::marker {
-  @apply text-[#3b82f6] !important;
+  @apply text-[#3b82f6]!;
 }
 
 .post pre > code {
@@ -29,7 +31,7 @@
 }
 
 .post aside.warning {
-  @apply relative flex flex-col border border-yellow-700 bg-yellow-600/15 text-xl font-semibold !important;
+  @apply relative! flex! flex-col! border! border-yellow-700! bg-yellow-600/15! text-xl! font-semibold!;
 }
 
 .post aside.warning::before {
@@ -44,7 +46,7 @@
 }
 
 .post aside.info {
-  @apply relative flex flex-col border border-blue-700 bg-blue-600/15 text-xl font-semibold !important;
+  @apply relative! flex! flex-col! border! border-blue-700! bg-blue-600/15! text-xl! font-semibold!;
 }
 
 .post aside.info::before {
@@ -63,7 +65,7 @@
 }
 
 .post code {
-  @apply rounded-md px-1.5 !important;
+  @apply rounded-md! px-1.5!;
 }
 
 .post code::before,

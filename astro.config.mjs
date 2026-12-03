@@ -2,7 +2,8 @@
 import { defineConfig } from "astro/config";
 
 import preact from "@astrojs/preact";
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
+import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import { astroExpressiveCode } from "astro-expressive-code";
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import rehypeMermaid from "@beoe/rehype-mermaid";
@@ -29,24 +30,50 @@ function prioritizeOpeningImage() {
   };
 }
 
+function preserveHeadingIds() {
+  return (/** @type {import("hast").Root} */ tree) => {
+    for (const node of tree.children) {
+      if (node.type === "element" && /^h[1-6]$/.test(node.tagName)) {
+        const { id } = node.properties;
+        // Astro 4 removed the trailing hyphen left by final punctuation.
+        if (typeof id === "string" && id.endsWith("-")) {
+          node.properties.id = id.slice(0, -1);
+        }
+      }
+    }
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://kidboi666.netlify.app',
+  site: "https://kidboi666.netlify.app",
+  compressHTML: true,
+  vite: { plugins: [tailwindcss()] },
   redirects: { "/cv": "/resume" },
-  integrations: [tailwind({ applyBaseStyles: false }), astroExpressiveCode({
-    themes: ["one-dark-pro"],
-    plugins: [pluginLineNumbers()],
-  }), preact({ include: ["**/preact/*"] }), sitemap()],
+  integrations: [
+    astroExpressiveCode({
+      themes: ["one-dark-pro"],
+      plugins: [pluginLineNumbers()],
+    }),
+    preact({ include: ["**/preact/*"] }),
+    sitemap(),
+  ],
   markdown: {
-    rehypePlugins: [
+    processor: unified({
+      rehypePlugins: [
         prioritizeOpeningImage,
-        [rehypeMermaid,
+        rehypeHeadingIds,
+        preserveHeadingIds,
+        [
+          rehypeMermaid,
           {
             strategy: "inline",
             fsPath: "public/beoe",
             webPath: "/beoe",
             darkScheme: "class",
-          }]
-    ]
+          },
+        ],
+      ],
+    }),
   },
 });

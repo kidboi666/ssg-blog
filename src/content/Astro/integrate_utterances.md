@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: Astro에 깃허브 이슈로 댓글 기능 구현하기
 tags: ["Astro", "댓글", "Github", "깃허브"]
 category: Astro

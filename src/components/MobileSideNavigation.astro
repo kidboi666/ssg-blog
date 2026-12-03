@@ -1,7 +1,7 @@
 ---
 import Button from "./Button";
 import CategoryList from "./CategoryList.astro";
-import { categories } from "@content/config";
+import { categories } from "../content.config";
 
 const { slug } = Astro.params;
 ---
@@ -32,7 +32,7 @@ const { slug } = Astro.params;
   </div>
   <div
     id="sidebar-background"
-    class="fixed bottom-0 left-0 right-0 top-0 z-40 size-full bg-black/25 backdrop-blur-sm transition-opacity"
+    class="fixed bottom-0 left-0 right-0 top-0 z-40 size-full bg-black/25 backdrop-blur-xs transition-opacity"
   >
   </div>
 </nav>

@@ -26,7 +26,7 @@ const versions = [
           aria-controls={`resume-panel-${id}`}
           aria-selected={index === 0 ? "true" : "false"}
           data-resume-tab={id}
-          class="rounded-md px-4 py-1.5 text-sm font-medium text-zinc-600 transition aria-selected:bg-white aria-selected:text-zinc-900 aria-selected:shadow-sm dark:text-zinc-300 dark:aria-selected:bg-zinc-600 dark:aria-selected:text-white"
+          class="rounded-md px-4 py-1.5 text-sm font-medium text-zinc-600 transition aria-selected:bg-white aria-selected:text-zinc-900 aria-selected:shadow-xs dark:text-zinc-300 dark:aria-selected:bg-zinc-600 dark:aria-selected:text-white"
         >
           {label}
         </button>
@@ -48,7 +48,7 @@ const versions = [
         densities={[1, 2, 3]}
         loading="eager"
         fetchpriority="high"
-        class="size-48 justify-self-center rounded-full border border-zinc-200 bg-white object-contain shadow-sm dark:border-zinc-700"
+        class="size-48 justify-self-center rounded-full border border-zinc-200 bg-white object-contain shadow-xs dark:border-zinc-700"
       />
       <div>
         <h1 class="mb-2">보면 바로 만들고, 만들면 바로 배포하는 개발자</h1>

@@ -5,7 +5,7 @@ import "../styles/variables.css";
 import "../styles/code.css";
 import "../styles/base.css";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
-import { ViewTransitions } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
   title?: string;
@@ -37,7 +37,7 @@ const { slug } = Astro.params;
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    <ViewTransitions />
+    <ClientRouter />
   </head>
   <body class="dark:bg-var-main-dark">
     <Header />

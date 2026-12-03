@@ -1,5 +1,4 @@
 ---
-layout: ../../layouts/PostLayout.astro
 title: 스토리지
 category: JavaScript
 tags: [JavaScript, Storage]

@@ -1,4 +1,5 @@
 ---
+import PostLayout from "@layouts/PostLayout.astro";
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
@@ -7,13 +8,10 @@ type Props = CollectionEntry<"Spring">;
 export async function getStaticPaths() {
   const posts = await getCollection("Spring");
   return posts.map((post: Props) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: post,
   }));
 }
-
-const post = Astro.props;
-const { Content } = await post.render();
 ---
 
-<Content />
+<PostLayout post={Astro.props} />
