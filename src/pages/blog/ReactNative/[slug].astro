@@ -1,0 +1,17 @@
+---
+import PostLayout from "@layouts/PostLayout.astro";
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+
+type Props = CollectionEntry<"ReactNative">;
+
+export async function getStaticPaths() {
+  const posts = await getCollection("ReactNative");
+  return posts.map((post: Props) => ({
+    params: { slug: post.id },
+    props: post,
+  }));
+}
+---
+
+<PostLayout post={Astro.props} />
