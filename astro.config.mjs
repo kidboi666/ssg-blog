@@ -9,16 +9,37 @@ import rehypeMermaid from "@beoe/rehype-mermaid";
 
 import sitemap from "@astrojs/sitemap";
 
+function prioritizeOpeningImage() {
+  return (/** @type {import("hast").Root} */ tree) => {
+    const opening = tree.children.find(
+      (node) => node.type === "element" && !/^h[1-6]$/.test(node.tagName),
+    );
+    if (
+      opening?.type !== "element" ||
+      opening.tagName !== "p" ||
+      opening.children.length !== 1
+    )
+      return;
+
+    const [image] = opening.children;
+    if (image.type === "element" && image.tagName === "img") {
+      image.properties.loading = "eager";
+      image.properties.fetchpriority = "high";
+    }
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://kidboi666.netlify.app',
   redirects: { "/cv": "/resume" },
-  integrations: [tailwind(), astroExpressiveCode({
+  integrations: [tailwind({ applyBaseStyles: false }), astroExpressiveCode({
     themes: ["one-dark-pro"],
     plugins: [pluginLineNumbers()],
   }), preact({ include: ["**/preact/*"] }), sitemap()],
   markdown: {
     rehypePlugins: [
+        prioritizeOpeningImage,
         [rehypeMermaid,
           {
             strategy: "inline",

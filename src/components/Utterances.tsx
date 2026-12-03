@@ -10,13 +10,13 @@ const Utterances = ({ slug }: Props) => {
     const script = document.createElement("script");
     // const container = document.querySelector("#utterances-container");
     const container = ref.current;
-    const currentTheme = localStorage.theme;
+    const isDark = document.documentElement.classList.contains("dark");
     Object.entries({
       src: "https://utteranc.es/client.js",
       repo: "kidboi666/ssg-blog",
       "issue-term": "pathname",
       label: "comments",
-      theme: currentTheme === "light" ? "github-light" : "github-dark",
+      theme: isDark ? "github-dark" : "github-light",
       crossorigin: "anonymous",
     }).forEach(([key, value]) => {
       script.setAttribute(key, value);

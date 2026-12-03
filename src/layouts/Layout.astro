@@ -4,11 +4,7 @@ import Header from "@components/Header.astro";
 import "../styles/variables.css";
 import "../styles/code.css";
 import "../styles/base.css";
-import "@fontsource/pretendard/400.css";
-import "@fontsource/pretendard/500.css";
-import "@fontsource/pretendard/600.css";
-import "@fontsource/pretendard/700.css";
-import "@fontsource/pretendard/800.css";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import { ViewTransitions } from "astro:transitions";
 
 interface Props {
@@ -23,6 +19,19 @@ const { slug } = Astro.params;
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      const applyTheme = () => {
+        const theme = localStorage.theme;
+        const isDark =
+          theme === "dark" ||
+          (theme === undefined &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", isDark);
+      };
+
+      applyTheme();
+      document.addEventListener("astro:after-swap", applyTheme);
+    </script>
     <meta name="description" content="Astro description" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />

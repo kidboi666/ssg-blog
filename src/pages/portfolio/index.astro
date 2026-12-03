@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import ProfileLayout from "@layouts/ProfileLayout.astro";
 import { FEATURED_PROJECTS, OTHER_PROJECTS } from "../../portfolio/projects";
 
@@ -12,13 +13,17 @@ const cardClass =
     <h2 id="react-native-projects">React Native</h2>
     <div class="not-prose grid gap-4 md:grid-cols-2">
       {
-        FEATURED_PROJECTS.map((project) => (
+        FEATURED_PROJECTS.map((project, index) => (
           <a href={project.href} class:list={[cardClass, "overflow-hidden"]}>
-            <img
+            <Image
               src={project.cover}
               alt={`${project.title} 커버`}
-              width="640"
-              height="360"
+              width={512}
+              height={288}
+              widths={[360, 512, 720, 960]}
+              sizes="(min-width: 1024px) 440px, (min-width: 768px) calc(50vw - 40px), calc(100vw - 32px)"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : undefined}
               class="aspect-video w-full object-cover"
             />
             <div class="space-y-2 p-4">

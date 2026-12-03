@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import profileImage from "../../public/images/resume/profile.jpeg";
 import ProfileLayout from "@layouts/ProfileLayout.astro";
 import { Content as LatestResume } from "../portfolio/resume.md";
 import { Content as Resume2024 } from "../portfolio/resume-2024.md";
@@ -38,11 +40,14 @@ const versions = [
     data-resume-panel="latest"
   >
     <div class="profile-grid">
-      <img
-        src="/images/resume/profile.jpeg"
+      <Image
+        src={profileImage}
         alt="이진욱 프로필 사진"
-        width="256"
-        height="256"
+        width={192}
+        height={192}
+        densities={[1, 2, 3]}
+        loading="eager"
+        fetchpriority="high"
         class="size-48 justify-self-center rounded-full border border-zinc-200 bg-white object-contain shadow-sm dark:border-zinc-700"
       />
       <div>
